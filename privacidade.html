@@ -134,7 +134,7 @@
 
 <p class="eyebrow"><span class="dot"></span>Documento legal · uso interno</p>
 <h1>Política de Privacidade</h1>
-<p class="meta">Plataforma de Automação para Afiliados — atualizado em 30 set 2026</p>
+<p class="meta">Plataforma de Automação para Afiliados — atualizado em 15 dez 2026</p>
 
 <section>
   <p>Esta Plataforma é uma ferramenta interna de automação de marketing de afiliados, usada
@@ -167,8 +167,10 @@
         </tr>
         <tr>
           <td>Facebook — <code>pages_read_engagement</code></td>
-          <td>Link público e texto dos posts criados pela própria Plataforma</td>
-          <td>Guardar o link de cada post publicado e conferir se uma edição foi aplicada</td>
+          <td>Link público, texto e situação (agendado ou publicado, e quando foi ao ar) dos posts
+          criados pela própria Plataforma</td>
+          <td>Guardar o link de cada post publicado, conferir se uma edição foi aplicada e
+          registrar a hora real em que um post agendado foi ao ar</td>
         </tr>
         <tr>
           <td>Instagram — <code>instagram_business_basic</code></td>
@@ -177,30 +179,36 @@
         </tr>
         <tr>
           <td>Instagram — <code>instagram_business_content_publish</code></td>
-          <td>Link público dos posts criados pela própria Plataforma</td>
+          <td>Link público dos posts criados pela própria Plataforma e o limite de publicações
+          da conta</td>
           <td>Publicar posts (foto(s) + legenda) na conta conectada, a partir de uma publicação
-          aprovada manualmente</td>
+          aprovada manualmente, e conferir se a conta continua aceitando publicações</td>
         </tr>
         <tr>
           <td>Pinterest — <code>boards:read</code>, <code>boards:write</code>, <code>pins:read</code>, <code>pins:write</code></td>
           <td>Lista de boards da conta, com nome e ID</td>
           <td>Escolher o board e criar pins (imagem + título + descrição + link) nele, a partir
-          de uma publicação aprovada manualmente. <code>boards:write</code> é exigido pela
-          Pinterest para criar pins dentro de um board</td>
+          de uma publicação aprovada manualmente, e conferir se o board continua acessível.
+          <code>boards:write</code> é exigido pela Pinterest para criar pins dentro de um
+          board</td>
         </tr>
         <tr>
           <td>Telegram — Bot API</td>
-          <td>Nome e ID do canal conectado</td>
+          <td>Nome e ID do canal conectado, e se o bot continua com permissão de postar nele</td>
           <td>Publicar posts (foto(s) + legenda) no canal, a partir de uma publicação aprovada
-          manualmente. O token do bot é criado e informado manualmente pelos operadores
-          (@BotFather), sem fluxo OAuth</td>
+          manualmente, e conferir se a conexão continua funcionando. O token do bot é criado e
+          informado manualmente pelos operadores (@BotFather), sem fluxo OAuth</td>
         </tr>
         <tr>
           <td>—</td>
           <td>Tokens de acesso e de renovação (ou o token do bot, no Telegram) e a data de
           validade de cada um</td>
           <td>Guardados criptografados e usados só para autenticar as ações acima. Tokens com
-          validade (Instagram e Pinterest) são renovados automaticamente antes de vencer</td>
+          validade (Instagram e Pinterest) são renovados automaticamente antes de vencer. A
+          Plataforma também consulta a validade e as permissões do próprio token (no Facebook,
+          pela ferramenta de depuração de tokens da Meta), para mostrar no painel se cada
+          conexão está funcionando e avisar os operadores quando ela cai ou está perto de
+          vencer</td>
         </tr>
         <tr>
           <td>Shopee — API de afiliados</td>
@@ -210,8 +218,9 @@
         </tr>
         <tr>
           <td>Operadores</td>
-          <td>Nome, e-mail e senha (guardada só como hash) dos dois operadores</td>
-          <td>Login no painel da Plataforma</td>
+          <td>Nome, e-mail, senha (guardada só como hash) e grupo de acesso dos dois
+          operadores</td>
+          <td>Login no painel da Plataforma e definir quais telas do painel cada um abre</td>
         </tr>
       </tbody>
     </table>
@@ -225,9 +234,12 @@
   <p>Os dados acima são usados exclusivamente para publicar posts de divulgação de produtos
   de afiliados nas contas dos próprios operadores. Toda publicação passa por aprovação
   manual no painel; depois de aprovada, ela é publicada automaticamente no horário agendado.
-  Um post ainda agendado pode ser ajustado ou apagado automaticamente pela Plataforma (por
-  exemplo, quando o produto sai do ar na Shopee ou para atualizar o link de afiliado). Não
-  usamos os dados para anúncios, perfilamento, revenda ou qualquer outra finalidade.</p>
+  Um post ainda agendado pode ser ajustado, reagendado ou apagado pela Plataforma (por
+  exemplo, quando o produto sai do ar na Shopee, quando um operador troca a imagem ou devolve
+  a publicação para revisão, ou para atualizar o link de afiliado). Avisos de falha, de
+  conexão que caiu e um resumo diário são enviados aos operadores por um bot do Telegram, num
+  chat privado deles, e contêm só nomes de produtos e das contas conectadas. Não usamos os
+  dados para anúncios, perfilamento, revenda ou qualquer outra finalidade.</p>
 </section>
 
 <section>
